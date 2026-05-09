@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://sfcftxtycmej"]
+
+[ext_resource type="Script" uid="uid://6fo2gp7os7y5" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://dyajplc2wr3mc" path="res://main actual game/PNG/Cars/car_black_1.png" id="2_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://ml3pp66u5m17" path="res://skrt.mp3" id="3_i3pqv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+size = Vector2(99, 184)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
+size = Vector2(98, 189)
+
+[node name="Player" type="CharacterBody2D" unique_id=464978162]
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=31006809]
+position = Vector2(45.5, 85.499985)
+scale = Vector2(1.3661971, 1.4122139)
+texture = ExtResource("2_i3pqv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1292023954]
+position = Vector2(46.5, 84)
+shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1621038581]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1722892963]
+position = Vector2(46, 84.5)
+shape = SubResource("RectangleShape2D_i3pqv")
+
+[node name="ScreechPlayer" type="AudioStreamPlayer2D" parent="." unique_id=499214706]
+stream = ExtResource("3_i3pqv")
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

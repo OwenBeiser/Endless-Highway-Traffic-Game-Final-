@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bhcjgvakdfjnw"]
+
+[ext_resource type="Script" uid="uid://du0i145ysjso6" path="res://cutscene_manager.gd" id="1_mjdcn"]
+[ext_resource type="Texture2D" uid="uid://ispvoo7tcgsc" path="res://cutscene2.png" id="2_c1no1"]
+[ext_resource type="Texture2D" uid="uid://c8b3krei5dcmq" path="res://cutscene1.png" id="2_c77fy"]
+
+[node name="CutsceneManager" type="Control" unique_id=619083840]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mjdcn")
+slide_1 = ExtResource("2_c1no1")
+slide_2 = ExtResource("2_c77fy")
+
+[node name="Timer" type="Timer" parent="." unique_id=1996456691]
+wait_time = 4.0
+one_shot = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=268194482]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -7.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_c77fy")
+expand_mode = 1
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
